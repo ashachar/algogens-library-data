@@ -1,0 +1,52 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "application",
+  "evidence_level": "code",
+  "validity_scope": "empirical",
+  "slug": "unipar",
+  "name": "UniPar",
+  "org": "Technion",
+  "year": 2025,
+  "domain": "code-verification",
+  "family": "verifier-guided-repair",
+  "one_liner": "A model translates code between serial C, CUDA and OpenMP, then a compiler and a run against expected outputs send their errors back for up to three repair rounds.",
+  "loop": {
+    "proposes": "Parallel code translations (serial to CUDA/OpenMP and between them) from GPT-4o-mini and LLaMA-3.3-70B-Instruct, base or fine-tuned",
+    "judged_by": "A compiler (Compilation Agent) and execution with output comparison against expected results (Execution Agent)",
+    "steers": "Compiler diagnostics and runtime or output errors are written into a repair prompt; the loop runs for up to three rounds"
+  },
+  "headline_result": "GPT-4o-mini out of the box reaches 46% compilation and 15% functional correctness; combining fine-tuning, decoding hyperparameter tuning and compiler-guided repair raises this to 69% and 33%.",
+  "caveat": "The 69%/33% figure mixes fine-tuning, decoding tuning and the repair loop, so it is not the loop alone. Correctness is checked by output comparison on the PARATRANS dataset; the authors did not measure performance or scalability of the translated code.",
+  "beyond_harness": [
+    "domain-authority-judge",
+    "output-outlives-model"
+  ],
+  "beyond_harness_note": "The compiler and an output check decide whether a translation stands, and accepted code runs without the model.",
+  "proposal_object": "program",
+  "generative_model": "GPT-4o-mini and LLaMA-3.3-70B-Instruct (base and fine-tuned)",
+  "algorithmic_authority": "Compiler plus execution with expected-output comparison",
+  "feedback_payload": "verifier-errors",
+  "update_target": "context",
+  "loop_stage": "inference",
+  "sources": [
+    {
+      "title": "UniPar: A Unified LLM-Based Framework for Parallel and Accelerated Code Translation in HPC",
+      "url": "https://arxiv.org/abs/2509.12136",
+      "kind": "paper",
+      "supports": "loop, headline_result, caveat"
+    },
+    {
+      "title": "UniPar_AI repository",
+      "url": "https://github.com/Scientific-Computing-Lab/UniPar_AI",
+      "kind": "code",
+      "supports": "availability"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv v1 PDF (15 Sep 2025, comment: Accepted to IEEE HPEC conference 2025): author block (Bitan, Kaplan, Meiri, Oren at 1 Technion; Oren also 6 Stanford), abstract (46%/15% for GPT-4o-mini default, 69%/33% with fine-tuning + hyperparameter tuning + compiler-guided repair), the system overview describing Compilation and Execution Agents with a feedback loop of up to three rounds, Section V-D (RQ3, agentic translation with compiler feedback, Fig. 7-8) and the limitations paragraph (performance and scalability not evaluated). Code link from the abstract."
+  }
+}

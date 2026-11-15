@@ -1,0 +1,53 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "origin",
+  "evidence_level": "experiment",
+  "validity_scope": "empirical",
+  "slug": "codetriage-search",
+  "name": "CodeTriage",
+  "org": "Technion",
+  "year": 2026,
+  "domain": "code-verification",
+  "family": "verifier-guided-repair",
+  "one_liner": "A repair LLM proposes edits to failing programs, unit tests score each revision, and a small learned policy picks which pending edit across the whole repair tree to try next.",
+  "loop": {
+    "proposes": "Proposed edits (with diagnoses) for programs that fail tests, each expanded into a revised program",
+    "judged_by": "Unit-test execution of each revised program (pass rate and test output)",
+    "steers": "A 0.6B priority model reads test output, diagnosis and edit text, predicts steps-to-fix, and orders the whole frontier of pending edits for the next expansion"
+  },
+  "headline_result": "On held-out repair trees, fixes take 11.54 expansions on average versus 14.59 for AB-MCTS (21% fewer) and 12% fewer output tokens than REx; trained only on Qwen3-Coder-30B trees, it has the best budget-averaged success for each of 11 unseen repair LLMs.",
+  "caveat": "Tested only on Python competitive-programming tasks (KodCode: Codeforces, TACO, CodeContests, APPS), mostly by replaying precomputed repair trees; the policy only reorders edits the proposer already made, and repository-scale repair is untested.",
+  "beyond_harness": [
+    "population-search",
+    "inverted-control",
+    "domain-authority-judge"
+  ],
+  "beyond_harness_note": "Search, not the LLM, decides which repair branch receives the next generation and test run.",
+  "proposal_object": "patch",
+  "generative_model": "Qwen3-Coder-30B-A3B-Instruct for training trees; 11 other repair LLMs for transfer",
+  "algorithmic_authority": "Unit-test sandbox plus a frontier-wide best-first search ordered by a learned 0.6B priority model",
+  "feedback_payload": "test-results",
+  "update_target": "search-tree",
+  "loop_stage": "inference",
+  "sources": [
+    {
+      "title": "Make Every Expansion Count: Learning to Search Efficiently in LLM Code Repair",
+      "url": "https://arxiv.org/abs/2610.15894",
+      "kind": "paper",
+      "supports": "headline_result, loop, caveat"
+    },
+    {
+      "title": "CodeTriage project page",
+      "url": "https://esharony.me/projects/codetriage",
+      "kind": "docs",
+      "supports": "availability"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv PDF 2610.15894v1 (11 Oct 2026, marked Preprint). Loop from section 2 (proposal and search; frontier of unexpanded edges). 11.54 vs 14.59 expansions and 12% fewer tokens than REx from section 5.1 (Figure 3, Table 8); transfer to eleven proposers from section 5.2 (Figure 4, Table 16). Dataset from section 4 (KodCode-V1). Limitations from section 7."
+  }
+}

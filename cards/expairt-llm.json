@@ -1,0 +1,52 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "origin",
+  "evidence_level": "experiment",
+  "validity_scope": "empirical",
+  "slug": "expairt-llm",
+  "name": "ExPairT-LLM",
+  "org": "Technion",
+  "year": 2025,
+  "domain": "code-verification",
+  "family": "active-learning-generation",
+  "one_liner": "Programs sampled from a code model are grouped by running them, and an exact-learning tournament asks an LLM simple pairwise questions until one behaviour group is left.",
+  "loop": {
+    "proposes": "Candidate programs for a coding task (25 per task in the main runs), plus differentiating inputs proposed by the LLM oracle",
+    "judged_by": "Program execution, which clusters programs by their outputs and checks that a proposed differentiating input really splits a cluster; a Copeland-style tournament over pairwise membership answers from an LLM oracle (o1-mini) picks the winning cluster",
+    "steers": "If the winning cluster holds non-equivalent programs, the algorithm refines it on the new input and runs another tournament, until one program class remains"
+  },
+  "headline_result": "Pass@1 beats B4, the strongest prior selection method, by +13.0% on average and up to +27.1% (HumanEval, MBPP-sanitized, APPS); it raises the pass@1 of o1-mini, DeepSeek-R1 and Gemini 2.5 Flash by +32.8%, +20.4% and +18.9%.",
+  "caveat": "The judge of which output is right is itself an LLM oracle, so correctness is exact only if the oracle never errs; candidates are sampled once and never regenerated, and the method only targets stateless, deterministic functions with explicit inputs and outputs.",
+  "beyond_harness": [
+    "inverted-control",
+    "population-search"
+  ],
+  "beyond_harness_note": "The exact-learning algorithm decides which query to pose and when to stop, and execution checks every input the LLM proposes before it is used to split candidates.",
+  "proposal_object": "program",
+  "generative_model": "Codex, CodeLlama-7B-Python, StarCoder, DeepSeek-Coder-6.7B, CodeGen-16B program samples; o1-mini as oracle (also o1-mini, DeepSeek-R1, Gemini 2.5 Flash end to end)",
+  "algorithmic_authority": "Execution-based clustering plus an exact-learning tournament (Copeland scoring) over pairwise membership and equivalence queries",
+  "feedback_payload": "ranking",
+  "update_target": "population",
+  "loop_stage": "inference",
+  "sources": [
+    {
+      "title": "ExPairT-LLM: Exact Learning for LLM Code Selection by Pairwise Queries",
+      "url": "https://arxiv.org/abs/2511.10855",
+      "kind": "paper",
+      "supports": "headline_result, loop, caveat"
+    },
+    {
+      "title": "ExPairT-LLM code",
+      "url": "https://github.com/TomYuviler/ExPairT-LLM",
+      "kind": "code",
+      "supports": "availability"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv PDF 2511.10855v3 (AAAI 2026 copyright line on page 1; v1 November 2025). The old row's ID 2410.02387 is a different paper (BiSSL); corrected. Loop from the Introduction and the worked example (Figure 3); limitations paragraph in the method section; setup (25 programs, five GPT-4o inputs, o1-mini oracle) from the Setup paragraph. +13.0% average and +27.1% maximum from the abstract and the Table 1 discussion (the table body did not extract cleanly); +32.8%/+20.4%/+18.9% from the Introduction and the Table 2 discussion (150 APPS tasks and LiveCodeBench, 511 tasks)."
+  }
+}

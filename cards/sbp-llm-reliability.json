@@ -1,0 +1,47 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "origin",
+  "evidence_level": "experiment",
+  "validity_scope": "formal",
+  "slug": "sbp-llm-reliability",
+  "name": "Scenario-Based Programming with LLMs",
+  "org": "The Hebrew University of Jerusalem",
+  "year": 2025,
+  "domain": "code-verification",
+  "family": "verifier-guided-repair",
+  "one_liner": "A developer has an LLM write small scenario objects for a behavioural program, runs a model checker on the result, and hands its counterexample traces back to the LLM to fix the strategy.",
+  "loop": {
+    "proposes": "Scenario objects (b-threads) in BPPy, written by GPT-4 and later Claude, for a Connect4 agent",
+    "judged_by": "BPPy's explicit-state model checker (DFSBProgramVerifier) and games against external agents",
+    "steers": "The developer presents counterexample traces (for example a losing diagonal fork) to the LLM, confirms or corrects its diagnosis, and asks it for a new scenario"
+  },
+  "headline_result": "The resulting Connect4 agent won every game against three online AI opponents (10 matches against the non-deterministic Pro Player), and from each of six fixed openings the model checker showed it wins.",
+  "caveat": "A single case study, with a human relaying verifier output and diagnosing when the LLM fails; the model checker does not scale to the full Connect4 state space, so verification covers only six fixed openings.",
+  "beyond_harness": [
+    "domain-authority-judge",
+    "formal-kernel",
+    "design-time"
+  ],
+  "beyond_harness_note": "A model checker over the behavioural program decides whether the strategy can lose; the LLM only writes the scenario code.",
+  "proposal_object": "program",
+  "generative_model": "OpenAI GPT-4 (low temperature), then Claude",
+  "algorithmic_authority": "BPPy explicit-state model checker (DFSBProgramVerifier)",
+  "feedback_payload": "verifier-errors",
+  "update_target": "context",
+  "loop_stage": "offline-design",
+  "sources": [
+    {
+      "title": "On Integrating Large Language Models and Scenario-Based Programming for Improving Software Reliability",
+      "url": "https://arxiv.org/abs/2509.09194",
+      "kind": "paper",
+      "supports": "headline_result, loop, caveat"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv PDF 2509.09194v1 (11 Sep 2025; ACM template placeholder 'Conference'17', no venue). Methodology from section 3 ('the developer presents them to the LLM'); loop steps (run verifier, present red-win trace, confirm diagnosis, query LLM) from section 4; models from section 4. Game results from section 5.1; six verified openings from section 5.2. No code link: the paper says code will be released with the final version."
+  }
+}

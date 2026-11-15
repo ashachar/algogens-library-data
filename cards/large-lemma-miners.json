@@ -1,0 +1,53 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "origin",
+  "evidence_level": "experiment",
+  "validity_scope": "formal",
+  "slug": "large-lemma-miners",
+  "name": "Large Lemma Miners",
+  "org": "Technion",
+  "year": 2025,
+  "domain": "code-verification",
+  "family": "verifier-guided-repair",
+  "one_liner": "An LLM proposes SystemVerilog lemmas for a hardware property, a model checker tests which subset makes the property inductive, and per-lemma verdicts go back to the LLM for the next round.",
+  "loop": {
+    "proposes": "Candidate auxiliary lemmas (SVA invariants) for an RTL design and a target property",
+    "judged_by": "EBMC 5.9: bounded checks filter lemmas with short counterexamples, then k-induction searches the pooled lemmas for an inductive strengthening",
+    "steers": "In the agentic setup (up to seven rounds) the LLM is told which of its lemmas hold and that no strengthening was found; all lemmas from the conversation stay in the pool"
+  },
+  "headline_result": "Across all configurations the agentic setup solves 98 of 109 designs (90%) and the non-agentic setup 90 (83%); on 31 hard designs where JasperGold, VC-Formal or rIC3 needs over 10 minutes, the pipeline solves 27.",
+  "caveat": "It needs RTL source in SystemVerilog, so netlist benchmarks such as HWMCC cannot be used; designs are mid-size open-source examples, and excluding examples tied to the few-shot pool, 84% are solved.",
+  "beyond_harness": [
+    "domain-authority-judge",
+    "formal-kernel",
+    "output-outlives-model"
+  ],
+  "beyond_harness_note": "A symbolic model checker decides; an accepted strengthening is a proof that stands without the model.",
+  "proposal_object": "proof",
+  "generative_model": "GPT-5 and Claude 4, 4.5 Sonnet, 4.5 Haiku, 4.5 Opus and 4.7 Opus (via Amazon Bedrock)",
+  "algorithmic_authority": "EBMC model checker (bounded model checking and k-induction)",
+  "feedback_payload": "verifier-errors",
+  "update_target": "context",
+  "loop_stage": "inference",
+  "sources": [
+    {
+      "title": "Large Lemma Miners: Can LLMs Do Induction Proofs for Hardware?",
+      "url": "https://arxiv.org/abs/2511.02521",
+      "kind": "paper",
+      "supports": "headline_result, loop, caveat"
+    },
+    {
+      "title": "Large Lemma Miners code",
+      "url": "https://github.com/TechnionFV/large_lemma_miners",
+      "kind": "code",
+      "supports": "availability"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv PDF 2511.02521v3 (header: Accepted to IJCAI'26; v1 November 2025). Old ID 2407.13264 was a different paper (underwater acoustics); corrected. Loop from the agentic algorithm description (Algorithm 2) and section 6.1 (seven iterations; counterexamples left out of feedback because they hurt performance); EBMC 5.9 from 6.2; models from the LLM section. 98/109 and 90/109 and 84% from section 7 results (Table 1); 27 of 31 from section 7.4 Challenging Benchmarks (Table 2). Netlist limitation from the benchmarks description and the limitations paragraph. A search snippet quoted 87%, apparently from an earlier arXiv version; v3 says 90%. Code repo named in the references [Peled et al., 2026b]."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "origin",
+  "evidence_level": "code",
+  "validity_scope": "formal",
+  "slug": "analogy-geometry-prover",
+  "name": "Analogy-guided geometry prover",
+  "org": "The Hebrew University of Jerusalem",
+  "year": 2025,
+  "domain": "proofs",
+  "family": "verifier-guided-repair",
+  "one_liner": "The model writes a geometry proof using proofs of similar retrieved problems as examples, a symbolic checker built on Z3 reports the first wrong step, and the model rewrites the proof until it checks.",
+  "loop": {
+    "proposes": "Step-by-step formal proofs of SAT-level geometry problems from FormalGeo-7K, written by an LLM (o1, GPT-5, Gemini-2.5-Flash or Claude Sonnet 4.6) with analogous solved problems and a narrowed theorem dictionary in the prompt",
+    "judged_by": "A symbolic verifier: a geometric reasoning module plus the Z3 SMT solver for algebraic constraints, which checks each step and the final answer",
+    "steers": "The verifier returns natural-language feedback naming the first error; the model retries with it (up to 5 retries per run, up to 3 runs)"
+  },
+  "headline_result": "With GPT-5, proof accuracy on 50 FormalGeo-7K problems rises from 44% for the plain model to 96% for the full pipeline; verifier-guided retries alone take the analogy-based method from 64% to 96%.",
+  "caveat": "The evaluation covers 50 problems (10 per difficulty level), and Z3 cannot handle inverse trigonometric functions, so proofs that need an angle derived from a trigonometric value cannot be checked.",
+  "beyond_harness": [
+    "domain-authority-judge",
+    "neuro-symbolic",
+    "output-outlives-model"
+  ],
+  "beyond_harness_note": "A symbolic checker with an SMT solver decides whether each proof step holds, and a proof that passes stands on its own.",
+  "proposal_object": "proof",
+  "generative_model": "OpenAI o1, GPT-5, Gemini-2.5-Flash and Claude Sonnet 4.6 (no fine-tuning)",
+  "algorithmic_authority": "Symbolic geometry verifier with the Z3 SMT solver",
+  "feedback_payload": "verifier-errors",
+  "update_target": "context",
+  "loop_stage": "inference",
+  "sources": [
+    {
+      "title": "Reliable Proof Generation with LLMs via Analogical Retrieval and Symbolic Verification: A Case Study in Euclidean Geometry (Findings of EMNLP 2026)",
+      "url": "https://arxiv.org/abs/2505.14479",
+      "kind": "paper",
+      "supports": "headline_result, loop, caveat"
+    },
+    {
+      "title": "Code and data repository",
+      "url": "https://github.com/orensul/LLMs_proof_generation",
+      "kind": "code",
+      "supports": "availability"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv v11 PDF text (abstract, Sections 3.4, 4, 5, Limitations, Appendix C). Loop from Section 3.4 (verifier gives natural-language feedback naming the first error) and Appendix C (geometric reasoning module plus Z3). Numbers from the abstract (68%-96% vs 10%-44%; GPT-5 88% to 96% with matched verifier feedback and budget) and the Section 5 prose describing Table 2 (GPT-5: retries take ours from 64% to 96%, base from 44% to 80%); the Table 2 cells themselves did not extract as text, so 44% is the base1,1 figure stated in that prose and 96% the full-pipeline figure in the abstract. 50 problems from Section 4 setup. Caveat from the Verifier Limitations section. Venue from the ACL Anthology page 2026.findings-emnlp.501. The paper names no system; the card name is descriptive."
+  }
+}

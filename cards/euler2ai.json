@@ -1,0 +1,53 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "application",
+  "evidence_level": "code",
+  "validity_scope": "empirical",
+  "slug": "euler2ai",
+  "name": "From Euler to AI (formula unification)",
+  "org": "Technion",
+  "year": 2025,
+  "domain": "math",
+  "family": "formalize-and-solve",
+  "one_liner": "Models pull pi formulas out of arXiv papers and rewrite them as code; execution errors go back to the model, PSLQ checks each formula numerically, and a symbolic algorithm groups and proves relations between survivors.",
+  "loop": {
+    "proposes": "SymPy code for series and continued-fraction formulas extracted from LaTeX by GPT-4o (after GPT-4o-mini classification)",
+    "judged_by": "Code execution, then numerical evaluation with the PSLQ integer relation algorithm to confirm the formula computes pi; downstream, recurrence fitting and a symbolic unification algorithm",
+    "steers": "The Python error message and the failed code are sent back to GPT-4o to correct, up to three times; formulas failing PSLQ are dropped"
+  },
+  "headline_result": "From 455,050 arXiv papers, 385 distinct pi formulas were validated (of 660 candidates) and relations were proved between 360 (94%) of them, 166 (43%) derivable from a single conservative matrix field.",
+  "caveat": "The authors report that the error-feedback correction stage is largely insignificant, since GPT-4o rarely produced non-executable code, so most of the work is done by PSLQ filtering and the symbolic unification algorithm rather than an iterative loop.",
+  "beyond_harness": [
+    "domain-authority-judge",
+    "neuro-symbolic",
+    "output-outlives-model"
+  ],
+  "beyond_harness_note": "PSLQ and a symbolic clustering and unification algorithm decide what is a valid formula and how formulas relate; the language model only translates text into code.",
+  "proposal_object": "equation",
+  "generative_model": "GPT-4o and GPT-4o-mini (OpenAI, frozen)",
+  "algorithmic_authority": "Code execution plus PSLQ integer relation check, followed by symbolic canonicalization and unification",
+  "feedback_payload": "verifier-errors",
+  "update_target": "context",
+  "loop_stage": "inference",
+  "sources": [
+    {
+      "title": "From Euler to AI: Unifying Formulas for Mathematical Constants",
+      "url": "https://arxiv.org/abs/2502.17533",
+      "kind": "paper",
+      "supports": "loop, headline_result, caveat"
+    },
+    {
+      "title": "euler2ai repository",
+      "url": "https://github.com/RamanujanMachine/euler2ai",
+      "kind": "code",
+      "supports": "availability"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read arXiv v4 (comment: Final version for NeurIPS 2025): abstract (455,050 papers, 385 formulas, 360 (94%), 166 (43%)), Section 3.2 extraction and validation (GPT-4o LaTeX-to-code, LLM-code feedback loop up to three times, PSLQ validation, 385 of 660 candidates), and Appendix I.6.3 (loop prompt carrying the Python error; authors state the correction stage is largely insignificant). Numbers taken from v4; arXiv v2 reported 407 validated formulas. Year from arXiv v1 (24 Feb 2025). Affiliation line: Technion - Israel Institute of Technology; corresponding author kaminer@technion.ac.il."
+  }
+}

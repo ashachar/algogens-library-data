@@ -1,0 +1,47 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "origin",
+  "evidence_level": "experiment",
+  "validity_scope": "empirical",
+  "slug": "online-cas-check",
+  "name": "Online CAS checking (Catch It Where It Happens)",
+  "org": "Technion",
+  "year": 2026,
+  "domain": "math",
+  "family": "verifier-guided-repair",
+  "one_liner": "While a model writes a math derivation, a computer algebra system checks each equation as it appears, and a failed check cuts the text back to that step and tells the model to redo it.",
+  "loop": {
+    "proposes": "Free-form step-by-step symbolic math solutions, streamed from open-weight models (Qwen3-30B-A3B, Qwen3-4B, Gemma-4-12B)",
+    "judged_by": "A computer algebra system that numerically evaluates both sides of each extracted identity (at sampled substitutions when free symbols are present) on CPU, with no model call",
+    "steers": "On a failed check the controller discards text after the faulty step, appends a correction naming the disagreeing values, and resumes generation (at most 3 rollbacks per question)"
+  },
+  "headline_result": "On 2,700 ASyMOB problems (five repeats each), accuracy rose from 62.4% to 68.0% for Qwen3-30B-A3B, 23.4% to 24.8% for Qwen3-4B and 45.2% to 48.2% for Gemma-4-12B, with a 6-7% increase in tokens per answer.",
+  "caveat": "The checker only catches local algebra errors (signs, expansions, reindexing), not wrong strategies or premises, and 'holds' means numerical agreement, not proof. One benchmark (the lab's own ASyMOB) and three models from two families were tested; the paper is an unreviewed preprint.",
+  "beyond_harness": [
+    "domain-authority-judge",
+    "inverted-control",
+    "neuro-symbolic"
+  ],
+  "beyond_harness_note": "The checker runs outside the model and interrupts decoding on its own verdict; the model never decides whether to call it.",
+  "proposal_object": "proof",
+  "generative_model": "Qwen3-30B-A3B-Instruct, Qwen3-4B-Instruct, Gemma-4-12B-it (frozen, no training)",
+  "algorithmic_authority": "Computer algebra system numerical identity check with regex claim extraction",
+  "feedback_payload": "verifier-errors",
+  "update_target": "context",
+  "loop_stage": "inference",
+  "sources": [
+    {
+      "title": "Catch It Where It Happens: Real Time Error Correction During LLM Reasoning",
+      "url": "https://arxiv.org/abs/2611.13107",
+      "kind": "paper",
+      "supports": "loop, headline_result, caveat"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv v1 PDF (9 Nov 2026, cs.CL): abstract, Method sections 3.1-3.3 (claim extraction, CAS numerical check with four outcomes, online steering with the 3-rollback limit and the example correction text), Table 1 (accuracies 62.4->68.0, 23.4->24.8, 45.2->48.2 on 2,700 ASyMOB problems, five repeats; tokens x1.06-1.07) and the limitations paragraph in the discussion. Affiliation line: Technion - Israel Institute of Technology. No code link found in the PDF text. Preprint, no venue stated."
+  }
+}

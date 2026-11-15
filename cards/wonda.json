@@ -1,0 +1,53 @@
+{
+  "parent": null,
+  "direct_algogen_link": "conceptual-fit",
+  "youtube_id": null,
+  "lineage": "origin",
+  "evidence_level": "code",
+  "validity_scope": "formal",
+  "slug": "wonda",
+  "name": "Wonda",
+  "org": "The Hebrew University of Jerusalem",
+  "year": 2026,
+  "domain": "code-verification",
+  "family": "oracle-trained-generation",
+  "one_liner": "An LLM rewrites bulky solver-made loop invariants into compact candidates, a program verifier grades each one for correctness, sufficiency and speedup, and only the passing ones become training data for small invariant-writing models.",
+  "loop": {
+    "proposes": "Compact rewrites of verbose loop invariants taken from UAutomizer output, 4 candidates per invariant from Kimi K2 Thinking; after fine-tuning, the small models propose invariants for new programs",
+    "judged_by": "The UAutomizer verifier, which checks that a candidate is a correct invariant, that it suffices to prove the property, and whether it speeds up verification (grade 0 to 3)",
+    "steers": "Candidates graded 2 or 3 are kept as training examples, and small models (Qwen3, Llama-3.1, Mistral) are fine-tuned on them"
+  },
+  "headline_result": "On 123 hard instances, a fine-tuned Qwen3-4B produces correct invariants 44.4% of the time versus 22.8% before fine-tuning, and Llama-3.1-8B goes from 14.9% to 45.5%.",
+  "caveat": "UAutomizer is the only source of training invariants, so coverage is limited to programs that solver can already verify, and the trained models do not use verifier feedback at test time (Section 7).",
+  "beyond_harness": [
+    "domain-authority-judge",
+    "retrains-generator",
+    "formal-kernel"
+  ],
+  "beyond_harness_note": "A program verifier decides which LLM rewrites become training data, so its judgment ends up in the weights of the small models.",
+  "proposal_object": "specification",
+  "generative_model": "Kimi K2 Thinking for rewriting; fine-tuned Qwen3 (0.6B to 14B), Llama-3.1-8B and Mistral-7B for invariant generation",
+  "algorithmic_authority": "UAutomizer program verifier (SV-COMP 2025 release)",
+  "feedback_payload": "score",
+  "update_target": "training-data+weights",
+  "loop_stage": "training",
+  "sources": [
+    {
+      "title": "Not All Invariants Are Equal: Curating Training Data to Accelerate Program Verification with SLMs (ICML 2026)",
+      "url": "https://arxiv.org/abs/2603.15510",
+      "kind": "paper",
+      "supports": "headline_result, loop, caveat"
+    },
+    {
+      "title": "Wonda code repository",
+      "url": "https://github.com/idopinto/wonda",
+      "kind": "code",
+      "supports": "availability"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "checked_on": "2026-11-13",
+    "notes": "Read the arXiv v2 PDF text (abstract, Sections 3 to 7). Loop from Section 4.2 and Definition 4.2 (LLM generates N candidates, each graded 0 to 3 by verifier checks; grade 2 or higher kept) and Section 5 (Kimi K2 Thinking, N=4, eta=20 characters, UAutomizer filtering yields V2). Headline from Table 3 (Hard instances, n=123, Rcorrect: Qwen3-4B Base 22.8, Qwen3-4B-V2 44.4; Llama3.1-8B Base 14.9, V2 45.5). Caveat from Section 7. Venue from the arXiv comment ('A preprint of the ICML 2026 paper with the same title'). Org from the PDF footnote (Hebrew University of Jerusalem for first and last author). Code link from the PDF's link annotation. The proposal object is a loop invariant, filed as specification since the enum has no invariant value."
+  }
+}
