@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ashachar/algogens-library-data/schema/card.schema.json",
-  "title": "AlgoGens Library card",
-  "description": "One AlgoGen system: what the model proposes, what algorithm judges it, and how the judgment steers the next proposals.",
+  "title": "Algogens Library card",
+  "description": "One Algogen system: what the model proposes, what algorithm judges it, and how the judgment steers the next proposals.",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -3,7 +3,7 @@
 The machine-readable rules are in `schema/card.schema.json` and `schema/tool.schema.json`. This page explains them.
 Run `make check` (or `python3 scripts/check.py`) to test a file against them.
 
-## What counts as an AlgoGen
+## What counts as an Algogen
 
 From *Introduction to Algogens: Integrating Generative AI with Algorithmic Frameworks* (Shachar, 2024,
 arXiv:2403.01426): "a blend of generative artificial intelligence and traditional algorithms". Algorithms are the
@@ -13,7 +13,7 @@ The library lists the more involved kind: a model proposes candidates, an algori
 them, and the judgment steers the next proposals. That loop is the admission test for a card.
 
 An agent harness is the software around a language model that makes it an agent (tools, memory, state, sandbox,
-feedback loops). A harness can be an AlgoGen. The `beyond_harness` field records the ways a system goes further.
+feedback loops). A harness can be an Algogen. The `beyond_harness` field records the ways a system goes further.
 
 ## Cards (`cards/<slug>.json`)
 

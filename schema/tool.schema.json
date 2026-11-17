@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ashachar/algogens-library-data/schema/tool.schema.json",
-  "title": "AlgoGens Library tool",
+  "title": "Algogens Library tool",
   "description": "An open-source library, tool or loop you can install today that pairs a generative model with an algorithmic check.",
   "type": "object",
   "additionalProperties": false,

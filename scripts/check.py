@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate AlgoGens Library entries against the schemas in schema/.
+"""Validate Algogens Library entries against the schemas in schema/.
 
 Standard library only, so it runs anywhere Python 3.9+ runs.
 

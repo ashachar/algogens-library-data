@@ -1,5 +1,5 @@
 name: Submit your system or tool
-description: Suggest a research system or an installable tool for the AlgoGens Library.
+description: Suggest a research system or an installable tool for the Algogens Library.
 title: "[Submission] "
 labels: ["submission"]
 body:
@@ -90,5 +90,5 @@ body:
     attributes:
       label: License
       options:
-        - label: I agree that the text I submit can be published under CC BY 4.0 as part of the AlgoGens Library dataset.
+        - label: I agree that the text I submit can be published under CC BY 4.0 as part of the Algogens Library dataset.
           required: true

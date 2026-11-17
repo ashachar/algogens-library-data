@@ -1,4 +1,4 @@
-# AlgoGens Library dataset
+# Algogens Library dataset
 
 The open data behind [algogens.org/library](https://algogens.org/library/): published systems in which a
 generative model proposes candidates, an algorithm or another authority judges them, and that judgment steers the

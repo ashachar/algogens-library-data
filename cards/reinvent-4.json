@@ -15,7 +15,7 @@
     "steers": "Reinforcement learning, run as staged (curriculum) learning, raises the probability of high-scoring molecules in the generator"
   },
   "headline_result": "In the paper's demonstration on PDK1 (PDB 2XCH), 50 epochs of staged learning with batch size 128 produced 119 hits out of 6,400 generated molecules (1.9%), where a hit means a docking score of -8 kcal/mol or better and QED of 0.7 or higher; the hits spanned 103 generic scaffolds.",
-  "caveat": "The PDK1 run is described by the authors as a hypothetical virtual screening exercise, and a good docking score is a computed estimate, not measured activity. Docking is one optional scoring component; DockStream alone is only a docking wrapper, not an AlgoGen, and its repository is no longer maintained.",
+  "caveat": "The PDK1 run is described by the authors as a hypothetical virtual screening exercise, and a good docking score is a computed estimate, not measured activity. Docking is one optional scoring component; DockStream alone is only a docking wrapper, not an Algogen, and its repository is no longer maintained.",
   "beyond_harness": [
     "non-llm-generator",
     "retrains-generator",
